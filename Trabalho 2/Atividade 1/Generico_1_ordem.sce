@@ -5,7 +5,6 @@ filename = "Generico_1_ordem.zcos";
 scs_m = xcosDiagramToScilab(filename),
 
 //This diagram uses many context variables :
-//    T : Tempo morto
 //    K : ganho em regime permanente
 //  tau : Constante de tempo
 //   Tf : valor final de simulacao

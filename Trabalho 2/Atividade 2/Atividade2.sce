@@ -3,7 +3,7 @@ clc
 close
 
 //This diagram uses many context variables :
-//    T : Tempo morto
+//    T : Atraso
 //      ... /Genericos/Generico_1_ordem.zcos
 //    K : ganho em regime permanente
 //  tau : Constante de tempo
