@@ -17,6 +17,7 @@ wn = sqrt(p1*p2);
 zeta = -(p1+p2)/(2*wn);
 sys=syslin('c', num/den);
 Ts = 4/(zeta*wn);
+
 if zeta<1 then
     Mp = exp((-%pi*zeta)/sqrt(1-zeta^2));
 else
@@ -38,7 +39,7 @@ else
 end
 
 z1 = -14.3;
-p1 = -80.3;
+p1 = -3.3;
 
 numc=Kc*(1 -z1*s);
 denc=(1-p1*s);
@@ -62,25 +63,9 @@ plot(n,Mpv);
 
 figure(3)
 evans(sys);
-mtlb_axis([-10 10 -10 10]);
 
 // Plotando o lugar das raízes com compensador
 sysc = sysc*sys;
 sysmf = (sysc*sys)/(1+sysc*sys);
 figure(4)
 evans(sysc);
-mtlb_axis([-10 10 -10 10]);
-
-// Plotando o diagrama de Bodes
-figure(5)
-bode(sys, 0.0001, 1, "rad");
-
-// Plotando o diagrama de Bodes com ganho Kc
-sysKc = Kc*sys
-figure(6)
-bode([sys; sysKc], 0.00001, 1, ['h1'; 'h2'], "rad");
-
-// Plotando o diagrama de Bodes com ganho Kc
-figure(7)
-bode([sys; sysc; sysc], 0.00001, 1, ['h1'; 'h2'; 'h3'], "rad");
-
