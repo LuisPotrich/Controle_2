@@ -18,10 +18,10 @@ while num_select == 0
     switch escolha
     case 1 then
         num_select = 1;
-        filename= "Figura_2_1AA.zcos";
+        filename= "D:\Google Drive\UFSJ\Controle 2\Codigo Trabalhos\controle2\Trabalho 3\Atividade 2\Figura_2_1AA.zcos";
     case 2 then
         num_select = 1;
-        filename= "Figura_2_1.zcos";
+        filename= "D:\Google Drive\UFSJ\Controle 2\Codigo Trabalhos\controle2\Trabalho 3\Atividade 2\Figura_2_1.zcos";
     end
 end
 
