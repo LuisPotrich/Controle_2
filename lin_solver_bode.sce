@@ -5,8 +5,8 @@ clc;
 
 //Controlador (compensador no domínio da frequência)
 kc = 10; //Ganho do controlador
-Tc = 0.221; //Parâmetro "T" do controlador
-ac = 0.172; //Parâmetro "a" do controlador
+ac = 0.155; //Parâmetro "a" do controlador
+Tc = 0.221; //Parâmetro "T" do controlador (0 -> não controlado)
 
 //Sistema
 ks = 5; //ganho do sistema em malha aberta
@@ -14,7 +14,7 @@ zs = []; //zeros
 ps = [0, -1]; //polos
 T_pade = 0; //Atraso puro de tempo (aproximação de padé (1,1))
 
-malha_fechada = %t;
+malha_fechada = %f;
 t_max = 50; //Tempo máximo de simulação
 
 
@@ -51,10 +51,14 @@ sys_org = sys
 
 //Aplicação do controlador
 if Tc > 0 then
-    num = kc * (Tc*s + 1);
+    num = (Tc*s + 1);
     den = (ac*Tc*s + 1);
     cont = syslin('c', num, den);
     sys = cont * sys;
+end
+
+if kc>0 then
+    sys = sys*kc
 end
 
 
@@ -69,7 +73,7 @@ end
 
 //Plot do diagrama de bode
 scf(0); clf();
-bode([sys_org; sys], 0.01, 100, ['Original'; 'Controlado']);
+bode([sys_org; sys], 0.01, 100, ['Original'; 'Controlado'], 'rad');
 
 
 
