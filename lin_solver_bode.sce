@@ -4,14 +4,17 @@ clc;
 // Solver de sistejmas lineares
 
 //Controlador (compensador no domínio da frequência)
-kc = 10; //Ganho do controlador
-ac = 0.155; //Parâmetro "a" do controlador
-Tc = 0.221; //Parâmetro "T" do controlador (0 -> não controlado)
+kc = 490; //Ganho do controlador
+ac = 0.099; //Parâmetro "a" do controlador (a*T para atraso ou avanço, aT e T/a para atraso e avanço)
+Tc = 0.862; //Parâmetro "T" do controlador (0 -> não controlado)
+
+//(Tc2/a) + 1
+Tc2 = 2.2 //Parâmetro "T2" do controlador atraso e avanço de fase (0 -> apenas atraso ou avanço)
 
 //Sistema
-ks = 5; //ganho do sistema em malha aberta
+ks = 1; //ganho do sistema em malha aberta
 zs = []; //zeros
-ps = [0, -1]; //polos
+ps = [-1,-1,-10]; //polos
 T_pade = 0; //Atraso puro de tempo (aproximação de padé (1,1))
 
 malha_fechada = %f;
@@ -50,6 +53,13 @@ end
 sys_org = sys
 
 //Aplicação do controlador
+if Tc2>0 then
+    num = (Tc2*s + 1);
+    den = ((Tc2/ac)*s + 1);
+    cont2 = syslin('c', num, den);
+    sys = cont2 * sys;
+end
+
 if Tc > 0 then
     num = (Tc*s + 1);
     den = (ac*Tc*s + 1);
@@ -59,6 +69,8 @@ end
 
 if kc>0 then
     sys = sys*kc
+elseif kc==0 then
+    kc = 1
 end
 
 
@@ -110,7 +122,7 @@ xgrid()
 y = csim('step', t, sys_ma);
 scf(2); clf();
 plot(t, y, 'b');
-plot(t, ramp(t, ks*kc), 'k');
+// plot(t, const(t, ks*kc), 'k');
 xgrid()
 
 Mp = max(y)/yf - 1
