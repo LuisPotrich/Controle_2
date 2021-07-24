@@ -47,7 +47,7 @@ end
 //Plot do lugar das raízes
 figure(1);
 evans(sys);
-xgrid()
+xgrid();
 
 
 
