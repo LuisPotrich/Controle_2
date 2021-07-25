@@ -4,18 +4,18 @@ clc;
 // Solver de sistejmas lineares
 
 //Controlador (compensador no domínio da frequência)
-kc = 490; //Ganho do controlador
-ac = 0.099; //Parâmetro "a" do controlador (a*T para atraso ou avanço, aT e T/a para atraso e avanço)
-Tc = 0.862; //Parâmetro "T" do controlador (0 -> não controlado)
+kc = 3; //Ganho do controlador
+ac = 2.94; //Parâmetro "a" do controlador (a*T para atraso ou avanço, aT e T/a para atraso e avanço)
+Tc = 5; //Parâmetro "T" do controlador (0 -> não controlado)
 
 //(Tc2/a) + 1
-Tc2 = 2.2 //Parâmetro "T2" do controlador atraso e avanço de fase (0 -> apenas atraso ou avanço)
+Tc2 = 0 //Parâmetro "T2" do controlador atraso e avanço de fase (0 -> apenas atraso ou avanço)
 
 //Sistema
-ks = 1; //ganho do sistema em malha aberta
+ks = 10; //ganho do sistema em malha aberta
 zs = []; //zeros
-ps = [-1,-1,-10]; //polos
-T_pade = 0; //Atraso puro de tempo (aproximação de padé (1,1))
+ps = [-5, -4.56, -0.44]; //polos
+T_pade = 2; //Atraso puro de tempo (aproximação de padé (1,1))
 
 malha_fechada = %f;
 t_max = 50; //Tempo máximo de simulação
