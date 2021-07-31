@@ -18,10 +18,10 @@ while num_select == 0
     switch escolha
     case 1 then
         num_select = 1;
-        filename= "Figura_2_1AA.zcos";
+        filename= "C:\Users\dudup\Documents\GitHub\controle2\Trabalho_Pratico_3\Atividade 2\Figura_2_1AA.zcos";
     case 2 then
         num_select = 1;
-        filename= "Figura_2_1.zcos";
+        filename= "C:\Users\dudup\Documents\GitHub\controle2\Trabalho_Pratico_3\Atividade 2\Figura_2_1.zcos";
     end
 end
 
@@ -117,7 +117,7 @@ while (continuacao == 1)
 
     // Change the final time value
     scs.props.context = ["K" "Wn" "zeta" "a" "T1" "T2"...
-        "Kc" "Vi" "Vf" "Tf=30"];
+        "Kc" "Vi" "Vf" "Tf=15"];
     xcos_simulate(scs, 4);
     
     if (pton == 0)
