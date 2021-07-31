@@ -4,7 +4,7 @@ clc()
 num_select = 0;
 escolha = 0;
 K=1; Wn=2; zeta=0.7; Vi=0; Vf=1; 
-Kc=1; z1=1; z2=1; p1=1; p2=1;
+Kc=1; a=1; T1=1; T2=1;
 
 while num_select == 0
     disp('Qual o sistema que será utilizado?')
@@ -68,20 +68,16 @@ while (continuacao == 1)
             disp('Use apenas valore numericos com casa decimal',...
                 'separada por ponto (.)')
             disp('Use valores negativos')
-            disp('Qual será o valor de z1?')
-            z1 = input('- ')
-            disp('Qual será o valor de p1?')
-            p1 = input('- ')
-            disp('Qual será o valor de z2?')
-            z2 = input('- ')
-            disp('Qual será o valor de p2?')
-            p2 = input('- ')
-            if isnum(string(z1))
-                if isnum(string(p1))
-                    if isnum(string(z2))
-                        if isnum(string(p2))
-                            res = 0;
-                        end
+            disp('Qual será o valor de a?')
+            a  = input('- ')
+            disp('Qual será o valor de T1?')
+            T1 = input('- ')
+            disp('Qual será o valor de T2?')
+            T2 = input('- ')
+            if isnum(string(a))
+                if isnum(string(T1))
+                    if isnum(string(T2))
+                        res = 0;
                     end
                 end
             end
@@ -98,12 +94,12 @@ while (continuacao == 1)
             disp('Use apenas valore numericos com casa decimal',...
                 'separada por ponto (.)')
             disp('Use valores negativos')
-            disp('Qual será o valor de z1?')
-            z1 = input('- ')
-            disp('Qual será o valor de p1?')
-            p1 = input('- ')
-            if isnum(string(z1))
-                if isnum(string(p1))
+            disp('Qual será o valor de a?')
+            a  = input('- ')
+            disp('Qual será o valor de T?')
+            T1 = input('- ')
+            if isnum(string(a))
+                if isnum(string(T1))
                     res = 0;
                 end
             end
@@ -120,7 +116,7 @@ while (continuacao == 1)
 
 
     // Change the final time value
-    scs.props.context = ["K" "Wn" "zeta" "z1" "z2" "p1" "p2"...
+    scs.props.context = ["K" "Wn" "zeta" "a" "T1" "T2"...
         "Kc" "Vi" "Vf" "Tf=30"];
     xcos_simulate(scs, 4);
     
