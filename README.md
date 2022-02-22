@@ -1,4 +1,4 @@
-# Matéria de controle 2
+# Códigos e relatórios criados para a matéria de controle 2
 
 21/06/2021 - 'Relatório de experimento 1' nomeado 'Estudo de caso 1'
 
